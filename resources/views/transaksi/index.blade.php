@@ -3,20 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MY FINANCE</title>
+    <title>MY FINANCE - Data Transaksi</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body class="bg-light">
 
-    <nav class="navbar navbar-dark bg-primary">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-            <span class="navbar-brand fw-bold">MY FINANCE</span>
+            <a class="navbar-brand fw-bold" href="/transaksi">MY FINANCE</a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Dashboard</a>
+                <a class="nav-link active" href="/transaksi">Transaksi</a>
+                <a class="nav-link" href="/laporan">Laporan</a>
+            </div>
         </div>
     </nav>
 
     <div class="container mt-4">
-        <h2 class="fw-bold">Data Transaksi</h2>
-        <p class="text-muted">Catat dan kelola keuangan pribadimu.</p>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold">Data Transaksi</h2>
+                <p class="text-muted">Catat dan kelola keuangan pribadimu.</p>
+            </div>
+
+            <a href="/transaksi/create" class="btn btn-primary">
+                + Tambah Transaksi
+            </a>
+        </div>
+
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
 
         <div class="card shadow-sm mt-4">
             <div class="card-body">
@@ -32,6 +54,7 @@
                                 <th>Kategori</th>
                                 <th>Jumlah</th>
                                 <th>Tanggal</th>
+                                <th>Aksi</th>
                             </tr>
                         </thead>
 
@@ -44,10 +67,16 @@
                                     <td>{{ $transaksi->kategori }}</td>
                                     <td>Rp {{ number_format($transaksi->jumlah, 0, ',', '.') }}</td>
                                     <td>{{ $transaksi->tanggal }}</td>
+                                    <td>
+                                        <a href="/transaksi/{{ $transaksi->id }}/edit"
+                                           class="btn btn-warning btn-sm">
+                                            Edit
+                                        </a>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center">
+                                    <td colspan="7" class="text-center">
                                         Belum ada transaksi.
                                     </td>
                                 </tr>
@@ -58,6 +87,7 @@
 
             </div>
         </div>
+
     </div>
 
 </body>
