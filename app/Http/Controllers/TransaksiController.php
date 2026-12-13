@@ -58,4 +58,12 @@ public function update(Request $request, $id)
     return redirect('/transaksi')
         ->with('success', 'Transaksi berhasil diperbarui!');
 }
+public function destroy($id)
+{
+    $transaksi = Transaksi::findOrFail($id);
+    $transaksi->delete();
+
+    return redirect('/transaksi')
+        ->with('success', 'Transaksi berhasil dihapus!');
+}
 }

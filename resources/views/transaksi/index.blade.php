@@ -11,7 +11,7 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="/transaksi">MY FINANCE</a>
+            <a class="navbar-brand fw-bold" href="/">MY FINANCE</a>
 
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="/">Dashboard</a>
@@ -67,13 +67,28 @@
                                     <td>{{ $transaksi->kategori }}</td>
                                     <td>Rp {{ number_format($transaksi->jumlah, 0, ',', '.') }}</td>
                                     <td>{{ $transaksi->tanggal }}</td>
+
                                     <td>
                                         <a href="/transaksi/{{ $transaksi->id }}/edit"
                                            class="btn btn-warning btn-sm">
                                             Edit
                                         </a>
+
+                                        <form action="/transaksi/{{ $transaksi->id }}"
+                                              method="POST"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')">
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                Hapus
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
+
                             @empty
                                 <tr>
                                     <td colspan="7" class="text-center">

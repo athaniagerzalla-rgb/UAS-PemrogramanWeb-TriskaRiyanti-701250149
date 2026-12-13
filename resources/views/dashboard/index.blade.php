@@ -14,6 +14,7 @@
         <div>
             <a href="/" class="btn btn-light btn-sm">Dashboard</a>
             <a href="/transaksi" class="btn btn-outline-light btn-sm">Transaksi</a>
+            <a href="/laporan" class="btn btn-outline-light btn-sm">Laporan</a>
         </div>
     </div>
 </nav>
@@ -45,6 +46,23 @@
         </div>
     </div>
 
+    <div class="card border-0 shadow-sm mt-3">
+        <div class="card-body">
+            <h6 class="fw-bold">Kondisi Keuangan</h6>
+
+            @if ($kondisiSaldo == 'Surplus')
+                <span class="badge bg-success fs-6">Surplus</span>
+                <p class="text-muted mt-2">Keuangan dalam kondisi surplus.</p>
+            @elseif ($kondisiSaldo == 'Seimbang')
+                <span class="badge bg-primary fs-6">Seimbang</span>
+                <p class="text-muted mt-2">Pemasukan dan pengeluaran seimbang.</p>
+            @else
+                <span class="badge bg-danger fs-6">Defisit</span>
+                <p class="text-muted mt-2">Pengeluaran lebih besar daripada pemasukan.</p>
+            @endif
+        </div>
+    </div>
+
     <div class="card border-0 shadow-sm mt-4">
         <div class="card-body">
             <h5 class="fw-bold">5 Transaksi Terbaru</h5>
@@ -62,17 +80,17 @@
                     </thead>
                     <tbody>
                         @forelse ($transaksis as $transaksi)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td>{{ $transaksi->nama_transaksi }}</td>
-                            <td>{{ ucfirst($transaksi->jenis) }}</td>
-                            <td>Rp {{ number_format($transaksi->jumlah, 0, ',', '.') }}</td>
-                            <td>{{ $transaksi->tanggal }}</td>
-                        </tr>
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $transaksi->nama_transaksi }}</td>
+                                <td>{{ $transaksi->jenis_label }}</td>
+                                <td>Rp {{ number_format($transaksi->jumlah, 0, ',', '.') }}</td>
+                                <td>{{ $transaksi->tanggal }}</td>
+                            </tr>
                         @empty
-                        <tr>
-                            <td colspan="5" class="text-center">Belum ada transaksi.</td>
-                        </tr>
+                            <tr>
+                                <td colspan="5" class="text-center">Belum ada transaksi.</td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>
